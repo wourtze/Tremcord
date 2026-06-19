@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tremcord</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z' fill='%23248046'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+</head>
+<body>
+    <!-- ==================== ЛЕНДИНГ ==================== -->
+<div id="landing-page">
+    <header class="landing-header">
+        <div class="landing-header-left">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" fill="#248046"/>
+            </svg>
+            <span class="landing-logo-text">Tremcord</span>
+            <nav class="landing-nav">
+                <a href="#features">Возможности</a>
+                <a href="#stats">Статистика</a>
+                <a href="#faq">FAQ</a>
+                <a href="#support">Поддержка</a>
+                <a href="#about">О создателе</a>
+            </nav>
+        </div>
+        <button class="landing-login-btn" onclick="openLogin()">Войти</button>
+    </header>
+
+    <section class="landing-hero">
+        <div class="landing-hero-content">
+            <h1>Максимум возможностей<br>для общения</h1>
+            <p>Быстрый и лёгкий мессенджер для общения и решения повседневных задач</p>
+            <div class="landing-hero-buttons">
+                <button class="landing-hero-btn primary" onclick="openLogin()">Начать общение</button>
+                <button class="landing-hero-btn secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Узнать больше</button>
+            </div>
+        </div>
+        <div class="landing-hero-image">
+            <div class="landing-hero-mockup">
+                <div class="mockup-header">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" fill="#248046"/>
+                    </svg>
+                    Tremcord
+                </div>
+                <div class="mockup-chat">
+                    <div class="mockup-msg other">Привет! Как дела? 👋</div>
+                    <div class="mockup-msg my">Отлично! 😊</div>
+                    <div class="mockup-msg other">Смотри какое фото!</div>
+                    <div class="mockup-msg my">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" fill="currentColor"/>
+                        </svg>
+                        Фото
+                    </div>
+                    <div class="mockup-msg system">✨ Wourtze присоединился</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СТАТИСТИКА -->
+    <section class="landing-stats" id="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-value" id="stat-total">—</span>
+                <span class="stat-label">Всего пользователей</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="stat-online" style="color:#23a55a;">—</span>
+                <span class="stat-label">В сети</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="stat-offline" style="color:#80848e;">—</span>
+                <span class="stat-label">Не в сети</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-features" id="features">
+        <h2>Общайтесь без ограничений</h2>
+        <div class="features-grid">
+            <div class="feature-card"><div class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM18 14H6V12H18V14ZM18 11H6V9H18V11ZM18 8H6V6H18V8Z" fill="#248046"/></svg></div><h3>Безлимитные сообщения</h3><p>Переписывайтесь сколько угодно — никаких ограничений</p></div>
+            <div class="feature-card"><div class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M21 19V5C21 3.9 20.1 3 19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19ZM8.5 13.5L11 16.51L14.5 12L19 18H5L8.5 13.5Z" fill="#5865f2"/></svg></div><h3>Отправка фото</h3><p>Делитесь фотографиями без лимитов и сжатия качества</p></div>
+            <div class="feature-card"><div class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M13 3L4 14H11L10 21L20 10H13L14 3H13Z" fill="#f0b232"/></svg></div><h3>Мгновенная доставка</h3><p>Сообщения доставляются моментально, без задержек</p></div>
+            <div class="feature-card"><div class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M18 8H17V6C17 3.24 14.76 1 12 1C9.24 1 7 3.24 7 6V8H6C4.9 8 4 8.9 4 10V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V10C20 8.9 19.1 8 18 8ZM12 17C10.9 17 10 16.1 10 15C10 13.9 10.9 13 12 13C13.1 13 14 13.9 14 15C14 16.1 13.1 17 12 17ZM15.1 8H8.9V6C8.9 4.29 10.29 2.9 12 2.9C13.71 2.9 15.1 4.29 15.1 6V8Z" fill="#da373c"/></svg></div><h3>Приватные чаты</h3><p>Общайтесь один на один в защищённых приватных чатах</p></div>
+            <div class="feature-card"><div class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M16 11C17.66 11 19 9.66 19 8C19 6.34 17.66 5 16 5C14.34 5 13 6.34 13 8C13 9.66 14.34 11 16 11ZM8 11C9.66 11 11 9.66 11 8C11 6.34 9.66 5 8 5C6.34 5 5 6.34 5 8C5 9.66 6.34 11 8 11ZM8 13C5.67 13 1 14.17 1 16.5V19H15V16.5C15 14.17 10.33 13 8 13ZM16 13C15.71 13 15.38 13.02 15.03 13.05C16.19 13.89 17 15.02 17 16.5V19H23V16.5C23 14.17 18.33 13 16 13Z" fill="#9b59b6"/></svg></div><h3>Групповые чаты</h3><p>Создавайте группы для общения с друзьями и коллегами</p></div>
+            <div class="feature-card"><div class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM11 19.93C7.05 19.44 4 16.08 4 12C4 11.38 4.08 10.79 4.21 10.21L9 15V16C9 17.1 9.9 18 11 18V19.93ZM17.9 17.39C17.64 16.58 16.9 16 16 16H15V13C15 12.45 14.55 12 14 12H8V10H10C10.55 10 11 9.55 11 9V7H13C14.1 7 15 6.1 15 5V4.59C17.93 5.78 20 8.65 20 12C20 14.08 19.2 15.97 17.9 17.39Z" fill="#23a55a"/></svg></div><h3>Не надо скачивать</h3><p>Работает прямо в браузере — не нужно ничего устанавливать</p></div>
+            <div class="feature-card"><div class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 5C13.66 5 15 6.34 15 8C15 9.66 13.66 11 12 11C10.34 11 9 9.66 9 8C9 6.34 10.34 5 12 5ZM12 19.2C9.5 19.2 4.2 17.93 4.2 15.2C4.2 13.87 6.5 13.2 12 13.2C17.5 13.2 19.8 13.87 19.8 15.2C19.8 17.93 14.5 19.2 12 19.2Z" fill="#e67e22"/></svg></div><h3>Настраиваемый профиль</h3><p>Меняйте аватар, никнейм и описание в любое время</p></div>
+            <div class="feature-card"><div class="feature-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8H4V6H20V8ZM12 18L7 13H17L12 18Z" fill="#5865f2"/></svg></div><h3>Каналы</h3><p>Создавайте каналы для вещания на большую аудиторию</p></div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="landing-faq" id="faq">
+        <h2>Часто задаваемые вопросы</h2>
+        <div class="faq-grid">
+            <div class="faq-item"><div class="faq-question">❓ Как зарегистрироваться?</div><div class="faq-answer">Нажмите «Войти» → «Регистрация» → придумайте логин и пароль. Или войдите через Google.</div></div>
+            <div class="faq-item"><div class="faq-question">❓ Это бесплатно?</div><div class="faq-answer">Да, Tremcord полностью бесплатный. Никаких подписок и ограничений.</div></div>
+            <div class="faq-item"><div class="faq-question">❓ Нужно ли скачивать?</div><div class="faq-answer">Нет. Работает в браузере на компьютере и телефоне.</div></div>
+            <div class="faq-item"><div class="faq-question">❓ Как создать группу?</div><div class="faq-answer">Нажмите «+» → «Создать группу» → введите название.</div></div>
+        </div>
+        <div style="text-align:center; margin-top:24px;">
+            <a href="faq.html" class="landing-hero-btn secondary" style="padding:10px 24px; font-size:14px;">Все вопросы →</a>
+        </div>
+    </section>
+
+    <section class="landing-safety">
+        <h2>Будьте в безопасности</h2>
+        <p>Легко управляйте настройками безопасности профиля и общайтесь только с теми, кому доверяете</p>
+        <div class="safety-grid">
+            <div class="safety-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="margin-right:8px;"><path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM12 7C13.4 7 16 8.1 16 11.2V16H8V11.2C8 8.1 10.6 7 12 7Z" fill="#23a55a"/></svg>Вход через Google</div>
+            <div class="safety-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="margin-right:8px;"><path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM12 11C13.1 11 14 10.1 14 9C14 7.9 13.1 7 12 7C10.9 7 10 7.9 10 9C10 10.1 10.9 11 12 11ZM17 17.6C17 15.6 13.7 14.5 12 14.5C10.3 14.5 7 15.6 7 17.6V18H17V17.6Z" fill="#23a55a"/></svg>Защита данных</div>
+            <div class="safety-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="margin-right:8px;"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 5C13.66 5 15 6.34 15 8C15 9.66 13.66 11 12 11C10.34 11 9 9.66 9 8C9 6.34 10.34 5 12 5ZM12 19.2C9.5 19.2 4.2 17.93 4.2 15.2C4.2 13.87 6.5 13.2 12 13.2C17.5 13.2 19.8 13.87 19.8 15.2C19.8 17.93 14.5 19.2 12 19.2Z" fill="#23a55a"/></svg>Приватный профиль</div>
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section class="landing-advantages">
+        <h2>Почему Tremcord?</h2>
+        <div class="advantages-grid">
+            <div class="advantage-card"><div class="advantage-icon">⚡</div><h3>Молниеносно</h3><p>Сообщения доставляются за доли секунды</p></div>
+            <div class="advantage-card"><div class="advantage-icon">🔒</div><h3>Безопасно</h3><p>Ваши данные защищены шифрованием</p></div>
+            <div class="advantage-card"><div class="advantage-icon">🌐</div><h3>Кроссплатформенно</h3><p>Работает на любом устройстве с браузером</p></div>
+            <div class="advantage-card"><div class="advantage-icon">💬</div><h3>Поддержка 24/7</h3><p>Мы всегда на связи, чтобы помочь</p></div>
+        </div>
+    </section>
+
+    <section class="landing-support" id="support">
+        <h2>Поддержка</h2>
+        <p>Есть вопросы или предложения? Напишите нам!</p>
+        <div class="support-links">
+            <a href="mailto:support@tremcord.ru" class="support-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z" fill="#248046"/></svg>support@tremcord.ru</a>
+            <a href="https://t.me/tremcord" class="support-link" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM17 8L15.5 15.5C15.5 15.5 14.5 16 13.5 15.5L10 12L16 8L8 13L5.5 12C5.5 12 4.5 11.5 5 10.5L17 8Z" fill="#248046"/></svg>Telegram-канал</a>
+        </div>
+    </section>
+
+    <section class="landing-about" id="about">
+        <h2>О создателе</h2>
+        <div class="about-card">
+            <div class="about-avatar"><svg width="64" height="64" viewBox="0 0 24 24" fill="none"><path d="M12 2L1 21H23L12 2ZM12 6L19.53 19H4.47L12 6Z" fill="#248046"/></svg></div>
+            <h3>Разработчик Tremcord</h3>
+            <p>Создаю современные веб-приложения с удобным интерфейсом и высокой производительностью.</p>
+            <div class="about-links">
+                <a href="https://github.com" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:4px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>GitHub</a>
+                <a href="https://t.me" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:4px;"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM17 8L15.5 15.5C15.5 15.5 14.5 16 13.5 15.5L10 12L16 8L8 13L5.5 12C5.5 12 4.5 11.5 5 10.5L17 8Z"/></svg>Telegram</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="landing-footer">
+        <div style="display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:20px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" fill="#248046"/></svg>
+                <span style="font-size:16px;font-weight:600;">Tremcord</span>
+            </div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+                <a href="privacy.html" style="color:#80848e;font-size:12px;text-decoration:none;">Политика конфиденциальности</a>
+                <a href="terms.html" style="color:#80848e;font-size:12px;text-decoration:none;">Пользовательское соглашение</a>
+                <a href="cookies.html" style="color:#80848e;font-size:12px;text-decoration:none;">Cookie</a>
+                <a href="faq.html" style="color:#80848e;font-size:12px;text-decoration:none;">FAQ</a>
+            </div>
+            <div style="text-align:right;">
+                <p style="color:#80848e;font-size:11px;">© 2025 Tremcord. Все права защищены.</p>
+                <p style="color:#80848e;font-size:11px;">Работает в браузере • Без скачивания • Всегда онлайн</p>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- ==================== ЭКРАН ВХОДА (СТЕКЛЯННЫЙ) ==================== -->
+<div id="login-screen" style="display:none;">
+    <!-- Размытые круги для стекла -->
+    <div class="login-bg-blur">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <div class="glass-card">
+        <div class="auth-header">
+            <div class="logo-text">
+                Trem<span>cord</span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" id="login-tab">Вход</button>
+            <button class="tab-btn" id="register-tab">Регистрация</button>
+        </div>
+
+        <div id="login-error" class="login-error"></div>
+
+        <!-- ВХОД -->
+        <form id="login-form" class="auth-form">
+            <div class="input-group">
+                <label>Логин или email</label>
+                <input type="text" class="input-field" id="login-username" placeholder="Введите логин" required>
+            </div>
+            <div class="input-group">
+                <label>Пароль</label>
+                <input type="password" class="input-field" id="login-password" placeholder="Введите пароль" required>
+            </div>
+            <button type="submit" class="btn-primary">Войти</button>
+        </form>
+
+        <!-- РЕГИСТРАЦИЯ -->
+        <form id="register-form" class="auth-form" style="display:none;">
+            <div class="input-group">
+                <label>Логин</label>
+                <input type="text" class="input-field" id="regLogin" placeholder="Придумайте логин" maxlength="20" required>
+                <div class="input-hint" id="regLoginHint">Только латиница, цифры и _</div>
+            </div>
+            <div class="input-group">
+                <label>Email (опционально)</label>
+                <input type="email" class="input-field" id="regEmail" placeholder="email@example.com">
+            </div>
+            <div class="input-group">
+                <label>Пароль</label>
+                <input type="password" class="input-field" id="regPass" placeholder="Минимум 6 символов" minlength="6" required>
+                <div class="input-hint" id="regPassStrength">Сложность: —</div>
+            </div>
+            <div class="input-group">
+                <label>Подтвердите пароль</label>
+                <input type="password" class="input-field" id="regPassConfirm" placeholder="Повторите пароль" required>
+                <div class="input-hint" id="regPassCheck"></div>
+            </div>
+            <button type="submit" class="btn-primary">Создать аккаунт</button>
+        </form>
+
+        <div class="divider"><span>или</span></div>
+
+        <button id="google-login-btn" class="btn-outline">
+            <svg width="22" height="22" viewBox="0 0 24 24">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            Войти через Google
+        </button>
+
+        <div class="footer-links">
+            <a href="#" id="showRegLink">Нет аккаунта? Зарегистрироваться</a>
+            <a href="#" id="showLoginLink" style="display:none;">Уже есть аккаунт? Войти</a>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== ОПРОС ==================== -->
+<div id="survey-screen" style="display:none;">
+    <div class="survey-container">
+        <div class="survey-card">
+            <h2>Откуда вы узнали о нас?</h2>
+            <div class="survey-options">
+                <button class="survey-btn" onclick="submitSurvey('tiktok')"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</button>
+                <button class="survey-btn" onclick="submitSurvey('youtube')"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.12C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.57A3.02 3.02 0 00.5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 002.12 2.12c1.88.57 9.38.57 9.38.57s7.5 0 9.38-.57a3.02 3.02 0 002.12-2.12C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.54 15.57V8.43L15.82 12l-6.28 3.57z"/></svg>YouTube</button>
+                <button class="survey-btn" onclick="submitSurvey('relatives')"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>От родственников</button>
+                <button class="survey-btn" onclick="submitSurvey('other')"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="5" r="3"/><circle cx="12" cy="19" r="3"/></svg>Другое</button>
+            </div>
+            <div id="survey-other-input" style="display:none;margin-top:16px;">
+                <input type="text" id="survey-other-text" class="settings-input" placeholder="Напишите откуда..." maxlength="100">
+                <button class="auth-btn" onclick="submitSurvey('other', true)" style="margin-top:10px;">Отправить</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== ЧАТ ==================== -->
+<div id="chat-screen" style="display:none;">
+    <div class="app-full">
+        <div class="chats-sidebar" id="chats-sidebar">
+            <div class="sidebar-header">
+                <span>Чаты</span>
+                <div style="display:flex;gap:4px;">
+                    <button class="icon-btn" id="refresh-sidebar-btn" onclick="forceRefresh()" title="Обновить">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                    <button class="icon-btn" id="new-chat-btn" onclick="toggleCreateMenu(event)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="create-menu" id="create-menu" style="display:none;">
+                <div class="create-menu-buttons">
+                    <button class="create-btn" onclick="createNewGroup()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" fill="currentColor"/>
+                        </svg>
+                        Создать группу
+                    </button>
+                    <button class="create-btn" onclick="createNewChannel()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10z" fill="currentColor"/>
+                        </svg>
+                        Создать канал
+                    </button>
+                </div>
+                <div class="create-menu-search">
+                    <div class="search-box">
+                        <span class="search-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="#949ba4"/>
+                            </svg>
+                        </span>
+                        <input type="text" placeholder="Найти..." id="search-input">
+                    </div>
+                    <div class="search-results" id="search-results" style="display:none;"></div>
+                </div>
+            </div>
+            <div class="chats-list" id="chats-list"></div>
+            <div class="sidebar-footer" style="position:relative;">
+                <div class="user-info-sidebar" onclick="toggleUserMenu(event)">
+                    <div class="user-avatar-sidebar" id="user-avatar-sidebar"></div>
+                    <div class="user-details-sidebar">
+                        <span id="user-name-sidebar"></span>
+                        <span class="user-status-sidebar">В сети</span>
+                    </div>
+                </div>
+                <div class="user-menu" id="user-menu" style="display:none;">
+                    <div class="user-menu-header">
+                        <div class="user-menu-avatar" id="menu-avatar"></div>
+                        <div>
+                            <div class="user-menu-name" id="menu-username"></div>
+                            <div class="user-menu-status">В сети</div>
+                        </div>
+                    </div>
+                    <div class="user-menu-item" id="menu-profile-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/></svg>
+                        Профиль
+                    </div>
+                    <div class="user-menu-item" id="menu-settings-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.69-1.62-.91l-.37-2.51a.49.49 0 00-.47-.41h-3.84a.49.49 0 00-.47.41l-.37 2.51c-.59.22-1.12.53-1.62.91l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87a.49.49 0 00.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.69 1.62.91l.37 2.51c.04.24.24.41.47.41h3.84c.23 0 .43-.17.47-.41l.37-2.51c.59-.22 1.12-.53 1.62-.91l2.39.96c.22.11.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z" fill="currentColor"/></svg>
+                        Настройки
+                    </div>
+                    <div class="user-menu-item" id="menu-theme-btn" onclick="openThemeSettings()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" fill="currentColor"/></svg>
+                        Тема
+                    </div>
+                    <div class="user-menu-item" id="menu-logout-btn" style="color:#da373c;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" fill="currentColor"/></svg>
+                        Выйти
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="chat-main">
+            <div class="chat-header">
+                <button class="mobile-back-btn" id="mobile-back-btn" onclick="toggleMobileSidebar()" style="display:none;">☰</button>
+                <div class="chat-contact">
+                    <div class="contact-avatar" id="contact-avatar"></div>
+                    <div class="contact-info">
+                        <div class="contact-name" id="contact-name">Выберите чат</div>
+                        <div class="contact-status">
+                            <span id="online-count">0</span>
+                            онлайн <span id="typing-indicator" style="display:none;color:#949ba4;font-size:11px;">• печатает...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="icon-btn" id="pinned-msg-btn" style="display:none;" onclick="scrollToPinned()" title="Закреплённое сообщение">📌</button>
+                    <button class="icon-btn" id="invite-link-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7 0-.24-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z" fill="currentColor"/></svg>
+                    </button>
+                    <button class="icon-btn" id="members-toggle-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-3.87 0-7 3.13-7 7h14c0-3.87-3.13-7-7-7z" fill="currentColor"/></svg>
+                    </button>
+                    <button class="icon-btn" id="chat-settings-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="6" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="18" r="2" fill="currentColor"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div id="pinned-message-bar" style="display:none;padding:8px 16px;background:#1e1f22;border-bottom:1px solid #35373c;cursor:pointer;" onclick="scrollToPinned()">
+                <span style="color:#f0b232;">📌</span>
+                <span id="pinned-text" style="font-size:13px;color:#b5bac1;"></span>
+            </div>
+            <div class="main-area">
+                <div class="messages-area" id="messages-area">
+                    <div class="messages-container" id="messages-container"></div>
+                </div>
+                <div class="members-panel" id="members-panel" style="display:none;">
+                    <div class="panel-header"><span>Участники</span><button class="close-panel-btn" id="close-members-btn">✕</button></div>
+                    <div class="members-list" id="members-list"></div>
+                </div>
+                <div class="settings-panel" id="settings-panel" style="display:none;">
+                    <div class="panel-header"><span>Настройки</span><button class="close-panel-btn" id="close-settings-btn">✕</button></div>
+                    <div class="settings-content">
+                        <div class="settings-section"><label>Аватар</label><div class="avatar-upload"><div class="settings-avatar" id="settings-avatar"></div><button class="settings-btn" id="change-avatar-btn">Сменить аватар</button></div></div>
+                        <div class="settings-section"><label>Никнейм</label><input type="text" id="nickname-input" class="settings-input" maxlength="20"><button class="settings-btn" id="save-nickname-btn">Сохранить</button></div>
+                        <div class="settings-section"><label>Описание</label><textarea id="bio-input" class="settings-input" maxlength="200" style="resize:none;height:80px;"></textarea><button class="settings-btn" id="save-bio-btn">Сохранить описание</button></div>
+                        <div class="settings-section"><label>Пароль</label><input type="password" id="new-password-input" class="settings-input" minlength="6"><button class="settings-btn" id="change-password-btn">Сменить пароль</button></div>
+                        <div class="settings-section"><label>Звук уведомлений</label><select id="sound-select" class="settings-input"><option value="beep">🔊 Стандартный</option><option value="ding">🔔 Ding</option><option value="click">👆 Click</option><option value="pop">💫 Pop</option><option value="none">🔇 Без звука</option></select><button class="settings-btn" id="test-sound-btn">Проверить</button></div>
+                        <div class="settings-section"><label>Аккаунт</label><p class="settings-hint">Логин: <span id="user-login-display"></span></p><p class="settings-hint">Email: <span id="user-email-display"></span></p><p class="settings-hint">ID: <span id="user-number-display"></span></p></div>
+                    </div>
+                </div>
+                <div class="settings-panel" id="theme-panel" style="display:none;">
+                    <div class="panel-header"><span>Тема</span><button class="close-panel-btn" id="close-theme-btn">✕</button></div>
+                    <div class="settings-content">
+                        <div class="settings-section"><label>Цвет сообщений</label><div class="theme-colors" id="msg-color-picker"></div></div>
+                        <div class="settings-section"><label>Фон чата</label><div class="theme-colors" id="bg-color-picker"></div></div>
+                        <div class="settings-section"><label>Цвет ответов</label><div class="theme-colors" id="reply-color-picker"></div></div>
+                        <button class="settings-btn" onclick="resetTheme()">Сбросить тему</button>
+                    </div>
+                </div>
+                <div class="settings-panel" id="chat-settings-panel" style="display:none;">
+                    <div class="panel-header"><span>Настройки чата</span><button class="close-panel-btn" id="close-chat-settings-btn">✕</button></div>
+                    <div class="settings-content">
+                        <div class="settings-section"><label>Аватар чата</label><div class="avatar-upload"><div class="settings-avatar" id="chat-settings-avatar"></div><button class="settings-btn" id="change-chat-avatar-btn">Сменить</button></div></div>
+                        <div class="settings-section"><label>Название</label><input type="text" id="chat-name-input" class="settings-input" maxlength="30"><button class="settings-btn" id="save-chat-name-btn">Сохранить</button></div>
+                        <div class="settings-section"><label>Описание</label><textarea id="chat-desc-input" class="settings-input" maxlength="200" style="resize:none;height:60px;"></textarea><button class="settings-btn" id="save-chat-desc-btn">Сохранить описание</button></div>
+                        <div class="settings-section"><label>Опасные действия</label><button class="settings-btn danger-btn" id="clear-messages-btn">Очистить сообщения</button><button class="settings-btn danger-btn" id="delete-chat-btn" style="margin-top:8px;">Удалить чат</button></div>
+                    </div>
+                </div>
+                <div class="settings-panel" id="profile-panel" style="display:none;">
+                    <div class="panel-header"><span>Профиль</span><button class="close-panel-btn" id="close-profile-btn">✕</button></div>
+                    <div class="settings-content" style="text-align:center;">
+                        <div id="profile-avatar" style="width:80px;height:80px;border-radius:50%;background:#248046;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:36px;background-size:cover;"></div>
+                        <h3 id="profile-name" style="margin-top:16px;"></h3>
+                        <p id="profile-login" style="color:#949ba4;"></p>
+                        <p id="profile-bio" style="color:#b5bac1;font-size:13px;margin-top:8px;"></p>
+                        <p id="profile-email" style="color:#80848e;font-size:12px;margin-top:8px;"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="invite-link-container" id="invite-link-container" style="display:none;">
+                <input type="text" id="invite-link-input" readonly>
+                <button id="copy-invite-btn" class="settings-btn">Копировать</button>
+            </div>
+
+            <!-- ===== CHAT-INPUT + КНОПКИ ЗВОНКА ===== -->
+            <div class="chat-input">
+                <button class="icon-btn" id="emoji-btn" onclick="toggleEmojiPicker()" title="Эмодзи">😀</button>
+                <button class="icon-btn" id="gif-btn" onclick="toggleGifPicker()" title="Гифки">GIF</button>
+                <button class="icon-btn" id="attach-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.93 1.57-3.5 3.5-3.5S15.5 3.07 15.5 5v10.5c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5V6h-2v9.5c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5V5c0-2.76-2.24-5-5-5S7.5 2.24 7.5 5v12.5c0 2.76 2.24 5 5 5s5-2.24 5-5V6h-1z" fill="currentColor"/></svg>
+                </button>
+                <input type="text" class="message-input" id="message-input" placeholder="Сообщение...">
+                <input type="file" id="file-input" accept="image/*" style="display:none;">
+                <button class="send-btn" id="send-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor"/></svg>
+                </button>
+            </div>
+
+            <!-- КНОПКИ ЗВОНКА -->
+            <div class="call-controls" style="display:flex;gap:8px;padding:8px 12px;background:#1e1f22;border-radius:10px;margin-bottom:8px;align-items:center;flex-wrap:wrap;">
+                <button class="call-btn" id="call-btn" onclick="startCall()" style="padding:8px 16px;background:#248046;border:none;border-radius:8px;color:#fff;cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:600;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    Звонок
+                </button>
+                <button class="call-btn" id="screen-btn" onclick="startScreenShare()" style="padding:8px 16px;background:#5865f2;border:none;border-radius:8px;color:#fff;cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:600;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM9 8h2v8H9zm4 0h2v8h-2z"/></svg>
+                    Экран
+                </button>
+                <button class="call-btn" id="hangup-btn" onclick="hangUp()" style="display:none;padding:8px 16px;background:#da373c;border:none;border-radius:8px;color:#fff;cursor:pointer;font-weight:600;">
+                    Положить трубку
+                </button>
+                <span id="call-status" style="color:#949ba4;font-size:13px;margin-left:8px;"></span>
+            </div>
+
+            <!-- ЭМОДЗИ И ГИФ ПИКЕРЫ -->
+            <div id="emoji-picker" style="display:none;position:absolute;bottom:60px;left:16px;background:#2b2d31;border-radius:12px;padding:12px;box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:200;max-width:320px;flex-wrap:wrap;gap:4px;"></div>
+            <div id="gif-picker" style="display:none;position:absolute;bottom:60px;left:60px;background:#2b2d31;border-radius:12px;padding:12px;box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:200;max-width:340px;max-height:300px;overflow-y:auto;">
+                <input type="text" id="gif-search" placeholder="Поиск гифок..." style="width:100%;padding:8px;border-radius:8px;border:none;background:#1e1f22;color:#fff;margin-bottom:8px;">
+                <div id="gif-results" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ВИДЕО КОНТЕЙНЕР (В КОНЦЕ BODY) ===== -->
+<div id="video-container" style="display:none;position:fixed;bottom:80px;right:20px;width:320px;height:240px;background:#1a1a1a;border-radius:16px;border:2px solid #248046;z-index:500;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.6);">
+    <video id="remote-video" autoplay playsinline style="width:100%;height:100%;object-fit:cover;"></video>
+    <video id="local-video" autoplay playsinline muted style="position:absolute;bottom:10px;right:10px;width:80px;height:60px;border-radius:8px;border:2px solid rgba(255,255,255,.3);object-fit:cover;"></video>
+    <button onclick="toggleVideo()" style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,.6);border:none;border-radius:50%;width:32px;height:32px;color:#fff;cursor:pointer;font-size:14px;">📷</button>
+    <button onclick="toggleAudio()" style="position:absolute;top:8px;left:48px;background:rgba(0,0,0,.6);border:none;border-radius:50%;width:32px;height:32px;color:#fff;cursor:pointer;font-size:14px;">🔊</button>
+    <button onclick="closeVideo()" style="position:absolute;top:8px;right:8px;background:rgba(218,55,60,.8);border:none;border-radius:50%;width:32px;height:32px;color:#fff;cursor:pointer;font-size:18px;">✕</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

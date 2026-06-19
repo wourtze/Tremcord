@@ -1,0 +1,935 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--msg-color:#248046;--reply-color:#248046}
+body{font-family:'Segoe UI',Roboto,sans-serif;background:#1a1a1a;color:#fff;height:100vh;overflow:hidden}
+
+/* ==================== ЛЕНДИНГ ==================== */
+#landing-page{position:fixed;top:0;left:0;width:100%;height:100%;background:#1a1a1a;color:#fff;overflow-y:auto;z-index:300;font-family:'Segoe UI',system-ui,sans-serif}
+.landing-header{display:flex;justify-content:space-between;align-items:center;padding:16px 40px;background:rgba(30,31,34,.95);position:sticky;top:0;z-index:50;border-bottom:1px solid #2b2d31}
+.landing-header-left{display:flex;align-items:center;gap:16px}
+.landing-logo-text{font-size:20px;font-weight:700}
+.landing-nav{display:flex;gap:24px;margin-left:32px}
+.landing-nav a{color:#949ba4;text-decoration:none;font-size:14px;transition:color .2s}
+.landing-nav a:hover{color:#fff}
+.landing-login-btn{padding:10px 24px;background:#248046;color:#fff;border:none;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s}
+.landing-login-btn:hover{background:#2d9b55}
+.landing-hero{display:flex;align-items:center;justify-content:space-between;padding:80px 40px;max-width:1200px;margin:0 auto;gap:40px}
+.landing-hero-content h1{font-size:48px;font-weight:800;line-height:1.2;margin-bottom:20px}
+.landing-hero-content p{font-size:18px;color:#949ba4;margin-bottom:32px;max-width:500px}
+.landing-hero-buttons{display:flex;gap:12px}
+.landing-hero-btn{padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.landing-hero-btn.primary{background:#248046;color:#fff}
+.landing-hero-btn.primary:hover{background:#2d9b55}
+.landing-hero-btn.secondary{background:#2b2d31;color:#fff;border:1px solid #404249}
+.landing-hero-btn.secondary:hover{background:#35373c}
+.landing-hero-mockup{width:320px;background:#2b2d31;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.mockup-header{padding:14px 20px;background:#1e1f22;font-weight:600;border-bottom:1px solid #404249;display:flex;align-items:center;gap:8px}
+.mockup-chat{padding:16px;display:flex;flex-direction:column;gap:10px}
+.mockup-msg{padding:10px 14px;border-radius:14px;font-size:13px;max-width:80%}
+.mockup-msg.other{background:#383a40;border-bottom-left-radius:4px;align-self:flex-start}
+.mockup-msg.my{background:#248046;border-bottom-right-radius:4px;align-self:flex-end}
+
+/* Статистика */
+.landing-stats{padding:40px;max-width:1200px;margin:0 auto;text-align:center;border-bottom:1px solid #2b2d31}
+.stats-grid{display:flex;justify-content:center;gap:60px;flex-wrap:wrap}
+.stat-item{display:flex;flex-direction:column;align-items:center}
+.stat-value{font-size:36px;font-weight:800}
+.stat-label{color:#949ba4;font-size:14px;margin-top:4px}
+
+.landing-features{padding:80px 40px;max-width:1200px;margin:0 auto;text-align:center}
+.landing-features h2{font-size:36px;margin-bottom:40px}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.feature-card{background:#1e1f22;border-radius:16px;padding:30px 24px;text-align:left;transition:transform .2s,background .2s}
+.feature-card:hover{background:#2b2d31;transform:translateY(-4px)}
+.feature-icon{width:48px;height:48px;margin-bottom:16px;display:flex;align-items:center;justify-content:center}
+.feature-card h3{font-size:18px;margin-bottom:8px}
+.feature-card p{color:#949ba4;font-size:14px;line-height:1.5}
+.landing-safety{padding:80px 40px;max-width:1200px;margin:0 auto;text-align:center}
+.landing-safety h2{font-size:36px;margin-bottom:16px}
+.landing-safety p{color:#949ba4;margin-bottom:32px}
+.safety-grid{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.safety-item{background:#1e1f22;padding:20px 30px;border-radius:12px;font-size:16px;display:flex;align-items:center}
+.landing-support{padding:80px 40px;max-width:1200px;margin:0 auto;text-align:center;border-top:1px solid #2b2d31}
+.landing-support h2{font-size:36px;margin-bottom:16px}
+.landing-support p{color:#949ba4;margin-bottom:24px}
+.support-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.support-link{color:#248046;text-decoration:none;font-size:16px;padding:12px 20px;background:#1e1f22;border-radius:10px;display:flex;align-items:center;gap:8px;transition:background .2s}
+.support-link:hover{background:#2b2d31}
+.landing-about{padding:80px 40px;max-width:1200px;margin:0 auto;text-align:center;border-top:1px solid #2b2d31}
+.landing-about h2{font-size:36px;margin-bottom:30px}
+.about-card{background:#1e1f22;border-radius:20px;padding:40px;max-width:500px;margin:0 auto}
+.about-avatar{margin-bottom:16px;display:flex;justify-content:center}
+.about-card h3{font-size:22px;margin-bottom:12px}
+.about-card p{color:#949ba4;margin-bottom:20px}
+.about-links{display:flex;justify-content:center;gap:16px}
+.about-links a{color:#248046;text-decoration:none;font-weight:500;display:flex;align-items:center;gap:4px}
+.landing-info{padding:80px 40px;max-width:1200px;margin:0 auto;text-align:center;border-top:1px solid #2b2d31}
+.landing-info h2{font-size:36px;margin-bottom:30px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.info-item{background:#1e1f22;padding:20px;border-radius:12px}
+.info-label{display:block;color:#949ba4;font-size:12px;margin-bottom:6px}
+.info-value{font-size:18px;font-weight:600}
+.landing-footer{padding:32px 40px;text-align:center;border-top:1px solid #2b2d31;color:#80848e;font-size:13px}
+.landing-footer p{margin:4px 0}
+
+/* ==================== ЭКРАН ВХОДА ==================== */
+#login-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:#1e1f22;display:flex;justify-content:center;align-items:center;z-index:200;padding:20px}
+.login-card{background:#2b2d31;padding:30px;border-radius:12px;width:380px;max-width:100%;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.login-logo{display:flex;justify-content:center;margin-bottom:16px}
+.login-card h2{font-size:32px;font-weight:600;margin-bottom:8px}
+.auth-tabs{display:flex;gap:10px;margin-bottom:20px}
+.auth-tab{flex:1;padding:10px;background:transparent;border:none;color:#949ba4;font-size:16px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.auth-tab.active{color:#248046;border-bottom-color:#248046}
+.auth-form{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+.auth-form input{width:100%;padding:12px;background:#1e1f22;border:1px solid #404249;border-radius:8px;color:#fff;font-size:16px;outline:none}
+.auth-form input:focus{border-color:#248046}
+.auth-btn{width:100%;padding:14px;background:#248046;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:500;cursor:pointer;transition:background .2s}
+.auth-btn:hover{background:#1f6e3b}
+.auth-divider{display:flex;align-items:center;color:#949ba4;font-size:14px;margin:20px 0}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:#404249}
+.auth-divider span{padding:0 10px}
+.google-btn{width:100%;padding:14px;background:#1e1f22;color:#fff;border:1px solid #404249;border-radius:8px;font-size:16px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .2s}
+.google-btn:hover{background:#35373c}
+.login-error{color:#da373c;margin-top:12px;font-size:14px;display:none}
+
+/* ==================== ОПРОС ==================== */
+#survey-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);display:flex;justify-content:center;align-items:center;z-index:400;padding:20px}
+.survey-container{width:100%;max-width:420px}
+.survey-card{background:#2b2d31;border-radius:16px;padding:30px;text-align:center}
+.survey-card h2{font-size:22px;margin-bottom:20px}
+.survey-options{display:flex;flex-direction:column;gap:10px}
+.survey-btn{padding:14px 16px;background:#1e1f22;border:1px solid #404249;border-radius:12px;color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .2s}
+.survey-btn:hover{background:#35373c;border-color:#5865f2}
+.survey-btn svg{width:24px;height:24px;flex-shrink:0}
+
+/* ==================== ЧАТ ==================== */
+.app-full{width:100vw;height:100vh;background:#313338;display:flex}
+.chats-sidebar{width:300px;background:#2b2d31;display:flex;flex-direction:column;border-right:1px solid #1e1f22;flex-shrink:0}
+.sidebar-header{padding:16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e1f22;font-weight:600}
+.create-menu{border-bottom:1px solid #1e1f22;padding:12px}
+.create-menu-buttons{display:flex;gap:8px;margin-bottom:12px}
+.create-btn{flex:1;padding:10px;background:#1e1f22;border:none;border-radius:8px;color:#dbdee1;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s}
+.create-btn:hover{background:#35373c}
+.create-btn svg{width:20px;height:20px;flex-shrink:0}
+.create-menu-search{position:relative}
+.create-menu-search .search-box{display:flex;align-items:center;background:#1e1f22;border-radius:20px;padding:6px 12px;margin:0}
+.create-menu-search .search-icon{color:#949ba4;margin-right:8px;font-size:14px;flex-shrink:0;display:flex;align-items:center}
+.create-menu-search #search-input{background:transparent;border:none;outline:none;color:#fff;font-size:14px;width:100%}
+.search-results{position:absolute;top:40px;left:0;right:0;background:#1e1f22;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.5);z-index:300;max-height:300px;overflow-y:auto;padding:4px}
+.search-result-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:6px;cursor:pointer;transition:background .15s}
+.search-result-item:hover{background:#35373c}
+.search-result-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background-size:cover;background-position:center;overflow:hidden;flex-shrink:0}
+.search-result-info{flex:1;min-width:0}
+.search-result-name{font-size:14px;font-weight:500}
+.search-result-sub{font-size:12px;color:#949ba4}
+.search-result-type{font-size:10px;color:#80848e;background:#2b2d31;padding:2px 8px;border-radius:10px}
+.chats-list{flex:1;overflow-y:auto;padding:8px}
+.chat-item-sidebar{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;cursor:pointer;margin-bottom:2px;transition:background .15s}
+.chat-item-sidebar:hover{background:#35373c}
+.chat-item-sidebar.active{background:#404249}
+.chat-avatar-sidebar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;background-size:cover;background-position:center;overflow:hidden;position:relative}
+.chat-info-sidebar{flex:1;min-width:0}
+.chat-name-sidebar{font-size:15px;font-weight:500;margin-bottom:4px}
+.chat-last-message-sidebar{color:#949ba4;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-footer{padding:12px;border-top:1px solid #1e1f22;position:relative}
+.user-info-sidebar{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;background:#1e1f22;cursor:pointer;transition:background .15s}
+.user-info-sidebar:hover{background:#35373c}
+.user-avatar-sidebar{width:40px;height:40px;border-radius:50%;background:#5865f2;display:flex;align-items:center;justify-content:center;font-size:18px;background-size:cover;background-position:center;overflow:hidden}
+.user-details-sidebar span:first-child{font-size:14px;font-weight:500}
+.user-status-sidebar{color:#23a55a;font-size:12px}
+.user-menu{position:absolute;bottom:70px;left:10px;right:10px;background:#1e1f22;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.5);z-index:100;overflow:hidden}
+.user-menu-header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #2b2d31}
+.user-menu-avatar{width:44px;height:44px;border-radius:50%;background:#5865f2;display:flex;align-items:center;justify-content:center;font-size:20px;background-size:cover;background-position:center;overflow:hidden}
+.user-menu-name{font-size:16px;font-weight:600}
+.user-menu-status{font-size:12px;color:#23a55a}
+.user-menu-item{padding:14px 16px;cursor:pointer;font-size:15px;display:flex;align-items:center;gap:10px;transition:background .15s}
+.user-menu-item:hover{background:#2b2d31}
+.user-menu-item svg{width:18px;height:18px;flex-shrink:0}
+.chat-main{flex:1;display:flex;flex-direction:column;background:#313338;min-width:0;position:relative}
+.chat-header{padding:12px 16px;background:#2b2d31;border-bottom:1px solid #1e1f22;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:8px}
+.chat-contact{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.contact-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background-size:cover;background-position:center;flex-shrink:0;overflow:hidden}
+.contact-name{font-size:16px;font-weight:600}
+.contact-status{color:#949ba4;font-size:12px}
+#online-count{color:#23a55a;font-weight:600}
+.chat-actions{display:flex;gap:2px}
+.icon-btn{width:36px;height:36px;background:transparent;border:none;border-radius:50%;color:#b5bac1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.icon-btn:hover{background:#35373c;color:#fff}
+.icon-btn svg{width:20px;height:20px;display:block}
+.main-area{flex:1;display:flex;overflow:hidden}
+.messages-area{flex:1;overflow-y:auto;padding:12px}
+.messages-container{display:flex;flex-direction:column;gap:8px}
+.system-message{text-align:center;padding:8px 0}
+.message-wrapper{display:flex;align-items:flex-start}
+.message-wrapper.my-message{justify-content:flex-end}
+.message-avatar{width:32px;height:32px;border-radius:50%;margin-right:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;background-size:cover;background-position:center;overflow:hidden;cursor:pointer}
+.message-bubble{max-width:85%;padding:8px 12px;border-radius:16px;position:relative}
+.my-message .message-bubble{background:var(--msg-color);border-bottom-right-radius:4px}
+.other-message .message-bubble{background:#383a40;color:#dbdee1;border-bottom-left-radius:4px}
+.message-author{color:#3498db;font-size:12px;font-weight:600;margin-bottom:2px;cursor:pointer}
+.message-author:hover{text-decoration:underline}
+.message-text{font-size:15px;line-height:1.4;word-wrap:break-word}
+.message-time{font-size:10px;color:#949ba4;margin-top:2px;text-align:right;position:relative;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.my-message .message-time{color:rgba(255,255,255,.7)}
+.reply-block{margin-bottom:4px}
+.message-image{width:180px;height:180px;object-fit:cover;border-radius:10px;margin-top:4px;cursor:pointer;max-width:100%}
+.image-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.95);display:flex;justify-content:center;align-items:center;z-index:1000;cursor:pointer}
+.image-modal img{max-width:95%;max-height:95%;object-fit:contain;border-radius:8px}
+.image-modal-close{position:absolute;top:20px;right:20px;font-size:36px;cursor:pointer;opacity:.7;color:#fff}
+.image-modal-close:hover{opacity:1}
+.members-panel,.settings-panel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:380px;max-width:90vw;max-height:80vh;background:#2b2d31;border-radius:16px;z-index:500;padding:20px;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-weight:600}
+.close-panel-btn{background:transparent;border:none;color:#949ba4;cursor:pointer;font-size:18px}
+.members-list{flex:1;overflow-y:auto;padding:8px}
+.member-item{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:8px;font-size:14px;cursor:pointer;transition:background .15s}
+.member-item:hover{background:#35373c}
+.member-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;background-size:cover;background-position:center;overflow:hidden}
+.member-status{margin-left:auto;width:8px;height:8px;border-radius:50%}
+.settings-content{padding:8px 0}
+.settings-section{margin-bottom:20px}
+.settings-section label{display:block;color:#b5bac1;font-size:12px;font-weight:600;text-transform:uppercase;margin-bottom:10px}
+.avatar-upload{display:flex;align-items:center;gap:12px}
+.settings-avatar{width:56px;height:56px;border-radius:50%;background:#404249;display:flex;align-items:center;justify-content:center;font-size:24px;background-size:cover;background-position:center;overflow:hidden;flex-shrink:0}
+.settings-btn{padding:10px 16px;background:#404249;color:#fff;border:none;border-radius:6px;font-size:14px;cursor:pointer;width:100%;transition:background .15s}
+.settings-btn:hover{background:#50555c}
+.danger-btn{background:#da373c!important}
+.danger-btn:hover{background:#ba2b2f!important}
+.settings-input{width:100%;padding:10px 12px;background:#1e1f22;border:1px solid #404249;border-radius:6px;color:#fff;font-size:16px;outline:none;margin-bottom:8px}
+.settings-hint{color:#80848e;font-size:12px}
+
+/* Тема */
+.theme-colors{display:flex;flex-wrap:wrap;gap:4px}
+
+.profile-modal-overlay,.group-modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);display:flex;justify-content:center;align-items:center;z-index:500;animation:fadeIn .2s ease;padding:20px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.profile-modal,.group-modal{background:#2b2d31;border-radius:16px;padding:30px;text-align:center;width:360px;max-width:100%;box-shadow:0 8px 32px rgba(0,0,0,.5);position:relative}
+.profile-modal-close,.group-modal-close{position:absolute;top:12px;right:16px;background:transparent;border:none;color:#949ba4;font-size:22px;cursor:pointer;padding:8px;border-radius:4px;transition:all .15s}
+.profile-modal-close:hover,.group-modal-close:hover{background:#35373c;color:#fff}
+.profile-modal-avatar{width:120px;height:120px;border-radius:16px;margin:0 auto 16px;background:#248046;display:flex;align-items:center;justify-content:center;font-size:52px;background-size:cover;background-position:center;cursor:pointer;overflow:hidden}
+.group-modal-avatar{width:100px;height:100px;border-radius:16px;margin:0 auto 16px;background:#248046;display:flex;align-items:center;justify-content:center;font-size:42px;background-size:cover;background-position:center;overflow:hidden}
+.profile-modal-name,.group-modal-name{font-size:22px;font-weight:600;margin-bottom:6px}
+.profile-modal-login{color:#949ba4;font-size:15px;margin-bottom:10px}
+.group-modal-desc{color:#949ba4;font-size:14px;margin-bottom:16px;padding:0 10px}
+.profile-modal-bio{color:#b5bac1;font-size:13px;margin-bottom:8px;padding:0 10px}
+.profile-modal-status{font-size:14px;margin-bottom:8px}
+.profile-modal-date{color:#80848e;font-size:12px;margin-bottom:4px}
+.profile-modal-id{color:#80848e;font-size:11px;background:#1e1f22;padding:6px 12px;border-radius:20px;display:inline-block;margin-top:8px}
+.join-btn{padding:12px 24px;background:#248046;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:500;cursor:pointer;width:100%;margin-top:12px;transition:background .15s}
+.join-btn:hover{background:#1f6e3b}
+#toast-container{position:fixed;top:60px;right:10px;left:10px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast-notification{display:flex;align-items:center;gap:10px;background:#2b2d31;padding:10px 14px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.5);max-width:100%;animation:slideIn .3s ease;cursor:pointer;border-left:4px solid #248046;pointer-events:auto}
+@keyframes slideIn{from{opacity:0;transform:translateX(100px)}to{opacity:1;transform:translateX(0)}}
+.invite-link-container{padding:10px 16px;background:#2b2d31;border-top:1px solid #1e1f22;flex-shrink:0}
+#invite-link-input{width:100%;padding:10px 12px;background:#1e1f22;border:none;border-radius:8px;color:#fff;font-size:14px;outline:none;margin-bottom:8px}
+.chat-input{padding:10px 12px;background:#2b2d31;display:flex;align-items:center;gap:6px;flex-shrink:0;position:relative}
+.message-input{flex:1;padding:10px 14px;background:#1e1f22;border:none;border-radius:20px;color:#fff;font-size:16px;outline:none}
+.send-btn{width:40px;height:40px;background:#248046;border:none;border-radius:50%;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+.send-btn:hover{background:#2a9d55}
+
+/* Emoji & GIF Pickers */
+#emoji-picker{display:none;position:absolute;bottom:60px;left:16px;background:#2b2d31;border-radius:12px;padding:12px;box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:200;max-width:320px;flex-wrap:wrap;gap:4px}
+#gif-picker{display:none;position:absolute;bottom:60px;left:60px;background:#2b2d31;border-radius:12px;padding:12px;box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:200;max-width:340px;max-height:300px;overflow-y:auto}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#1e1f22;border-radius:2px}
+.no-results{color:#949ba4;text-align:center;padding:20px;font-size:14px}
+.context-menu{position:fixed;background:#1e1f22;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.5);z-index:1000;min-width:200px;padding:6px 0;animation:fadeIn .15s ease}
+.context-menu-item{padding:10px 16px;cursor:pointer;font-size:14px;color:#dbdee1;display:flex;align-items:center;gap:10px;transition:background .1s}
+.context-menu-item:hover{background:#35373c}
+.context-menu-item.danger{color:#da373c}
+.context-menu-item.danger:hover{background:#da373c;color:#fff}
+.context-menu-divider{height:1px;background:#2b2d31;margin:4px 0}
+.msg-dots-btn{display:none;position:absolute;right:-8px;top:50%;transform:translateY(-50%);background:#2b2d31;border:none;color:#b5bac1;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;padding:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.my-message .msg-dots-btn{right:auto;left:-8px}
+.message-wrapper:hover .msg-dots-btn{display:flex;align-items:center;justify-content:center}
+.msg-dots-btn:hover{background:#35373c;color:#fff}
+
+@media (max-width:900px){.landing-hero{flex-direction:column;padding:40px 20px}.landing-hero-content h1{font-size:32px}.landing-nav{display:none}.landing-header{padding:12px 20px}.stats-grid{gap:30px}}
+@media (max-width:768px){.chats-sidebar{width:260px}.message-bubble{max-width:90%}.profile-modal-avatar{width:100px;height:100px;font-size:42px}}
+@media (max-width:480px){.landing-hero-content h1{font-size:26px}.landing-hero-mockup{width:260px}.features-grid{grid-template-columns:1fr}.login-card{padding:24px 20px}.login-card h2{font-size:28px}.message-text{font-size:14px}.message-image{width:150px;height:150px}.stat-value{font-size:28px}}
+
+.mobile-back-btn{display:none}
+@media (max-width: 768px) {
+    .chats-sidebar{display:none;position:fixed;left:0;top:0;bottom:0;width:85vw;max-width:300px;z-index:200;background:#1e1f22}
+    .chats-sidebar.open{display:flex}
+    .chat-main{width:100%!important}
+    .mobile-back-btn{display:flex!important;width:36px;height:36px;background:transparent;border:none;color:#fff;font-size:22px;cursor:pointer;align-items:center;justify-content:center;margin-right:8px;padding:0}
+    .message-bubble{max-width:90%}
+    .modal-panel{width:92vw}
+    .landing-nav{display:none}
+    .landing-hero{flex-direction:column;padding:40px 20px}
+    .landing-hero-content h1{font-size:28px}
+    .stats-grid{gap:20px}
+    .stat-value{font-size:28px}
+    .features-grid{grid-template-columns:1fr}
+    .chat-input{padding:8px 10px}
+    .landing-header{padding:12px 16px}
+    .chat-header{padding:10px 12px}
+}
+@media (max-width: 480px) {
+    .landing-hero-content h1{font-size:24px}
+    .landing-hero-mockup{width:260px}
+    .login-card{padding:24px 16px}
+    .login-card h2{font-size:26px}
+}
+
+@media (max-width: 768px) {
+    .chat-input {
+        padding: 8px 8px;
+        gap: 4px;
+        flex-wrap: nowrap;
+        position: sticky;
+        bottom: 0;
+        z-index: 50;
+    }
+    .chat-input .icon-btn {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+    }
+    .chat-input .message-input {
+        font-size: 14px;
+        padding: 8px 10px;
+        min-width: 0;
+    }
+    .chat-input .send-btn {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+    }
+    #emoji-picker {
+        bottom: 50px;
+        left: 8px;
+        max-width: 95vw;
+    }
+    #gif-picker {
+        bottom: 50px;
+        left: 8px;
+        max-width: 95vw;
+    }
+}
+
+@media (max-width: 768px) {
+    .messages-area {
+        padding-bottom: 60px;
+    }
+}
+
+#ban-modal{animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.pc-toast-notification {
+    animation: slideInLeft 0.3s ease;
+}
+
+/* ==================== СЕКЦИЯ ПРЕИМУЩЕСТВ ==================== */
+.landing-advantages {
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    background: linear-gradient(135deg, #1e1f22 0%, #2b2d31 100%);
+    border-radius: 24px;
+    margin-bottom: 40px;
+}
+
+.landing-advantages h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #fff;
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.advantage-card {
+    background: #1e1f22;
+    padding: 28px 20px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid #35373c;
+}
+
+.advantage-card:hover {
+    transform: translateY(-5px);
+    border-color: #248046;
+    box-shadow: 0 8px 24px rgba(36,128,70,0.15);
+}
+
+.advantage-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.advantage-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.advantage-card p {
+    color: #949ba4;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ==================== СЕКЦИЯ FAQ ==================== */
+.landing-faq {
+    padding: 60px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.landing-faq h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #fff;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    text-align: left;
+}
+
+.faq-item {
+    background: #1e1f22;
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.2s ease;
+    border: 1px solid #35373c;
+}
+
+.faq-item:hover {
+    border-color: #248046;
+}
+
+.faq-question {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.faq-answer {
+    font-size: 14px;
+    color: #949ba4;
+    line-height: 1.5;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .landing-advantages, .landing-faq {
+        padding: 40px 20px;
+    }
+    
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .advantages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .advantage-card {
+        padding: 20px;
+    }
+}
+
+/* ==================== СТЕКЛЯННАЯ ФОРМА ВХОДА ==================== */
+
+/* Фоновые круги для стекла */
+.login-bg-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.login-bg-blur .circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+}
+
+.login-bg-blur .circle-1 {
+    width: 400px;
+    height: 400px;
+    background: #248046;
+    top: -100px;
+    right: -100px;
+}
+
+.login-bg-blur .circle-2 {
+    width: 350px;
+    height: 350px;
+    background: #5865f2;
+    bottom: -100px;
+    left: -100px;
+}
+
+.login-bg-blur .circle-3 {
+    width: 200px;
+    height: 200px;
+    background: #f0b232;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Стеклянная карточка */
+#login-screen .glass-card {
+    background: rgba(43, 45, 49, 0.25);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 440px;
+    padding: 40px 36px 44px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+    position: relative;
+    margin: 0 auto;
+}
+
+/* Логотип внутри стекла */
+#login-screen .auth-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+#login-screen .auth-header .logo-text {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+}
+
+#login-screen .auth-header .logo-text span {
+    color: #248046;
+}
+
+/* Вкладки внутри стекла */
+#login-screen .tabs {
+    display: flex;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 28px;
+}
+
+#login-screen .tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+}
+
+#login-screen .tab-btn.active {
+    background: #248046;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(36, 128, 70, 0.3);
+}
+
+#login-screen .tab-btn:hover:not(.active) {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Поля ввода внутри стекла */
+#login-screen .input-group {
+    margin-bottom: 18px;
+}
+
+#login-screen .input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+#login-screen .input-field {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 15px;
+    color: #fff;
+    outline: none;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+#login-screen .input-field::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+#login-screen .input-field:focus {
+    border-color: #248046;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 4px rgba(36, 128, 70, 0.08);
+}
+
+#login-screen .input-hint {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.3);
+    margin-top: 6px;
+    padding-left: 4px;
+}
+
+#login-screen .input-hint.success {
+    color: #23a55a;
+}
+
+#login-screen .input-hint.error {
+    color: #da373c;
+}
+
+/* Кнопки внутри стекла */
+#login-screen .btn-primary {
+    width: 100%;
+    background: #248046;
+    border: none;
+    padding: 16px 0;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    margin-top: 6px;
+    box-shadow: 0 4px 16px rgba(36, 128, 70, 0.2);
+}
+
+#login-screen .btn-primary:hover {
+    background: #2a9b55;
+}
+
+#login-screen .btn-primary:active {
+    transform: scale(0.98);
+}
+
+#login-screen .btn-outline {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 14px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+    margin-top: 12px;
+    font-family: inherit;
+}
+
+#login-screen .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Разделитель внутри стекла */
+#login-screen .divider {
+    display: flex;
+    align-items: center;
+    margin: 24px 0;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 12px;
+    gap: 16px;
+}
+
+#login-screen .divider::before,
+#login-screen .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Ссылки внутри стекла */
+#login-screen .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    font-size: 13px;
+}
+
+#login-screen .footer-links a {
+    color: rgba(255, 255, 255, 0.4);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    cursor: pointer;
+}
+
+#login-screen .footer-links a:hover {
+    color: #248046;
+}
+
+/* Ошибка внутри стекла */
+#login-screen .login-error {
+    background: rgba(218, 55, 60, 0.1);
+    color: #da373c;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    display: none;
+    border: 1px solid rgba(218, 55, 60, 0.1);
+}
+
+#login-screen .login-error.show {
+    display: block;
+}
+
+/* Адаптив для стекла */
+@media (max-width: 480px) {
+    #login-screen .glass-card {
+        padding: 28px 20px 32px;
+    }
+    #login-screen .auth-header .logo-text {
+        font-size: 24px;
+    }
+    #login-screen .tab-btn {
+        padding: 10px 0;
+        font-size: 13px;
+    }
+}
+
+/* Убираем старый фон у входа */
+#login-screen {
+    background: #1a1a1a !important;
+}
+
+/* ==================== АНИМАЦИИ ==================== */
+
+/* Лендинг — элементы появляются по очереди */
+.landing-header {
+    animation: fadeDown 0.6s ease forwards;
+}
+
+.landing-hero {
+    animation: fadeUp 0.7s ease 0.2s forwards;
+    opacity: 0;
+}
+
+.landing-stats {
+    animation: fadeUp 0.7s ease 0.4s forwards;
+    opacity: 0;
+}
+
+.landing-features {
+    animation: fadeUp 0.7s ease 0.6s forwards;
+    opacity: 0;
+}
+
+.landing-advantages {
+    animation: fadeUp 0.7s ease 0.8s forwards;
+    opacity: 0;
+}
+
+.landing-faq {
+    animation: fadeUp 0.7s ease 1.0s forwards;
+    opacity: 0;
+}
+
+.landing-safety {
+    animation: fadeUp 0.7s ease 1.2s forwards;
+    opacity: 0;
+}
+
+.landing-support {
+    animation: fadeUp 0.7s ease 1.4s forwards;
+    opacity: 0;
+}
+
+.landing-about {
+    animation: fadeUp 0.7s ease 1.6s forwards;
+    opacity: 0;
+}
+
+.landing-footer {
+    animation: fadeUp 0.7s ease 1.8s forwards;
+    opacity: 0;
+}
+
+/* Ключевые кадры */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Стеклянная карточка при открытии */
+#login-screen .glass-card {
+    animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Плавная смена форм при переключении вкладок */
+#login-form,
+#register-form {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#login-form.hidden,
+#register-form.hidden {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+}
+
+#login-form.visible,
+#register-form.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Анимация для кнопок при наведении */
+.landing-hero-btn,
+.auth-btn,
+.btn-primary,
+.btn-outline,
+.google-btn,
+.settings-btn,
+.send-btn {
+    transition: all 0.25s ease;
+}
+
+.landing-hero-btn:hover,
+.auth-btn:hover,
+.btn-primary:hover,
+.btn-outline:hover,
+.google-btn:hover,
+.settings-btn:hover,
+.send-btn:hover {
+    transform: scale(1.02);
+}
+
+/* Анимация для карточек возможностей */
+.feature-card,
+.advantage-card,
+.faq-item {
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover,
+.advantage-card:hover,
+.faq-item:hover {
+    transform: translateY(-6px);
+}
+
+/* Плавное появление модалок */
+.profile-modal-overlay,
+.group-modal-overlay,
+.image-modal,
+#survey-screen {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Анимация для уведомлений */
+.toast-notification,
+.pc-toast-notification {
+    animation: slideInRight 0.4s ease forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Плавное появление чата */
+#chat-screen {
+    animation: fadeIn 0.4s ease forwards;
+}

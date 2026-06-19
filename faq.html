@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ — Tremcord</title>
+    <style>
+        body{background:#fff;color:#000;font-family:system-ui,sans-serif;padding:40px 20px;max-width:700px;margin:0 auto;line-height:1.5}
+        h1{font-size:32px;font-weight:700;margin-bottom:8px}
+        .subtitle{color:#888;font-size:15px;margin-bottom:30px}
+        .faq-item{border-bottom:1px solid #eee}
+        .faq-q{padding:18px 0;font-size:18px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;transition:color .2s}
+        .faq-q:hover{color:#248046}
+        .faq-q::after{content:'+';font-size:22px;font-weight:300;color:#aaa;transition:transform .3s}
+        .faq-item.open .faq-q::after{content:'−';transform:rotate(180deg)}
+        .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease;padding:0 0}
+        .faq-item.open .faq-a{max-height:500px;padding:0 0 20px}
+        .faq-a p{font-size:14px;color:#555;line-height:1.6;margin:0}
+        a{color:#248046;text-decoration:none}
+        a:hover{text-decoration:underline}
+        .footer-text{color:#888;font-size:13px;margin-top:40px}
+        .docs-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
+        .docs-table th{background:#f8f8f8;padding:10px 14px;text-align:left;font-weight:600;border-bottom:1px solid #e0e0e0}
+        .docs-table td{padding:10px 14px;border-bottom:1px solid #eee}
+    </style>
+</head>
+<body>
+    <h1>Часто задаваемые вопросы</h1>
+    <p class="subtitle">Нажмите на вопрос, чтобы увидеть ответ</p>
+
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Что такое Tremcord?</div><div class="faq-a"><p>Tremcord — бесплатный веб-мессенджер. Работает прямо в браузере, не требует установки. Можно общаться в личных чатах, создавать группы и каналы, отправлять фото и гифки.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как зарегистрироваться?</div><div class="faq-a"><p>Нажмите «Войти» → «Регистрация» → придумайте логин и пароль. Или войдите через Google.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Это бесплатно?</div><div class="faq-a"><p>Да, полностью. Никаких подписок и ограничений.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Нужно ли что-то скачивать?</div><div class="faq-a"><p>Нет. Сервис работает в браузере на компьютере и телефоне.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Какие функции есть?</div><div class="faq-a"><table class="docs-table"><tr><th>Функция</th><th>Описание</th></tr><tr><td>Личные сообщения</td><td>Общение один на один</td></tr><tr><td>Групповые чаты</td><td>Создавайте группы с админами</td></tr><tr><td>Каналы</td><td>Вещание на аудиторию</td></tr><tr><td>Отправка фото</td><td>Делитесь изображениями</td></tr><tr><td>Гифки и эмодзи</td><td>Встроенный поиск и панель</td></tr><tr><td>Темы</td><td>Меняйте цвет сообщений и фона</td></tr><tr><td>Ответы и закрепление</td><td>Отвечайте на сообщения, закрепляйте</td></tr><tr><td>Поиск</td><td>Ищите пользователей и группы</td></tr><tr><td>Звуки</td><td>Выбор звука уведомлений</td></tr><tr><td>Индикаторы</td><td>Красный — новые, жёлтый — упоминание</td></tr></table></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как создать группу?</div><div class="faq-a"><p>Нажмите «+» в боковой панели → «Создать группу» → введите название.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как пригласить друзей?</div><div class="faq-a"><p>Откройте группу → нажмите 🔗 → скопируйте ссылку → отправьте друзьям.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как покинуть группу?</div><div class="faq-a"><p>Три точки вверху справа → «Покинуть группу».</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Кто такой администратор?</div><div class="faq-a"><p>Создатель (👑) может назначать админов (⭐). Админы удаляют чужие сообщения. Только создатель удаляет группу.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как написать в поддержку?</div><div class="faq-a"><p>Аватар внизу слева → «Поддержка». Или <a href="mailto:Tremcord@gmail.com">Tremcord@gmail.com</a>.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как изменить никнейм или аватар?</div><div class="faq-a"><p>Аватар → «Настройки» → смените аватар, никнейм, описание, пароль.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как изменить тему?</div><div class="faq-a"><p>Аватар → «Тема» → выберите цвет сообщений, фона, ответов.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как удалить аккаунт?</div><div class="faq-a"><p>Напишите в поддержку. Аккаунт удалится без восстановления.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Мои данные в безопасности?</div><div class="faq-a"><p>Да. Firebase (Google Cloud) с защитой. <a href="privacy.html">Политика конфиденциальности</a>.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Могут ли другие читать мои личные сообщения?</div><div class="faq-a"><p>Нет. Личные сообщения видны только вам и собеседнику. Администрация не читает переписки.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Что означают галочки на сообщениях?</div><div class="faq-a"><p>Одна серая ✓ — отправлено. Две серые ✓✓ — доставлено. Две синие ✓✓ — прочитано.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как ответить на конкретное сообщение?</div><div class="faq-a"><p>Нажмите на три точки (⋮) на сообщении → «Ответить». Ваш ответ будет с цитатой.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как закрепить сообщение?</div><div class="faq-a"><p>На своих сообщениях: ⋮ → «Закрепить». Закреплённое сообщение будет висеть вверху чата.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Что делать если меня забанили?</div><div class="faq-a"><p>При входе увидите причину и дату. Обратитесь в поддержку для разбана.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Что делать если я забыл пароль?</div><div class="faq-a"><p>Напишите в поддержку с логином. Мы поможем восстановить доступ.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли пользоваться на телефоне?</div><div class="faq-a"><p>Да. Сайт адаптирован. Сайдбар открывается по кнопке ☰ слева вверху.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Почему не работают гифки?</div><div class="faq-a"><p>Проверьте интернет. Гифки загружаются через внешние сервисы.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Почему не отправляются фото?</div><div class="faq-a"><p>Проверьте размер файла (до 10 МБ) и интернет. Фото загружаются через ImgBB.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Есть ли лимит на сообщения?</div><div class="faq-a"><p>Нет. Отправляйте сколько угодно без ограничений.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как связаться с создателем?</div><div class="faq-a"><p>Через чат поддержки или <a href="mailto:Tremcord@gmail.com">Tremcord@gmail.com</a>.</p></div></div>
+
+    <p class="footer-text">Tremcord © 2025-2026</p>
+</body>
+</html>
