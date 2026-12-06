@@ -78,7 +78,7 @@ setTimeout(() => {
         if (lsc) lsc.style.display = 'none';
         if (cs) cs.style.display = 'none';
     }
-}, 3000);
+}, 10000);
 
 // ==================== FIREBASE ====================
 const firebaseConfig = {
